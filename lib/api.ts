@@ -1,6 +1,9 @@
 import { supabase } from './supabaseClient'
 import type { Trip, TripItem, Expense, UserProfile, TripWithItems } from './types'
 
+// 重新导出类型，方便使用
+export type { Trip, TripItem, Expense, UserProfile, TripWithItems }
+
 // API 响应类型
 export interface ApiResponse<T> {
   data?: T

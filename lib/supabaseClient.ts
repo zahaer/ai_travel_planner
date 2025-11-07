@@ -42,15 +42,15 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   },
 })
 
-// 服务端 Supabase 客户端（使用服务角色密钥）
-export function createServerClient() {
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-  
-  if (!serviceRoleKey) {
-    throw new Error('Missing SUPABASE_SERVICE_ROLE_KEY')
-  }
-  
-  return createClient(supabaseUrl, serviceRoleKey, {
+  // 服务端 Supabase 客户端（使用服务角色密钥）
+  export function createServerClient() {
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+    
+    if (!serviceRoleKey || !supabaseUrl) {
+      throw new Error('Missing SUPABASE_SERVICE_ROLE_KEY or SUPABASE_URL')
+    }
+    
+    return createClient(supabaseUrl, serviceRoleKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,

@@ -186,7 +186,7 @@ export default function NewTripPage() {
                     💡 使用提示：
                   </p>
                   <ul className="text-sm text-blue-700 space-y-1 list-disc list-inside">
-                    <li>点击"开始录音"后，请允许浏览器访问麦克风</li>
+                    <li>点击&ldquo;开始录音&rdquo;后，请允许浏览器访问麦克风</li>
                     <li>说话时请清晰、缓慢，确保环境安静</li>
                     <li>识别结果会实时显示在下方文本框中</li>
                     <li>可以随时手动编辑识别结果</li>
